@@ -1,0 +1,1 @@
+<img src="{{ asset('images/logo.png') }}" alt="{{ config('app.name', 'Sagara Outdoor') }}" {{ ($attributes ?? new \Illuminate\View\ComponentAttributeBag())->merge(['class' => 'object-contain inline-block']) }}>

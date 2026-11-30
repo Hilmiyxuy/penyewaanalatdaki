@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    /* Light Theme (Default or html.light or html:not(.dark)) */
+    :root, html:not(.dark), html.light {
+        --color-slate-50: 15 23 42;
+        --color-slate-100: 15 23 42;     /* Primary text: #0f172a */
+        --color-slate-200: 30 41 59;     /* Deep text: #1e293b */
+        --color-slate-300: 51 65 85;     /* Secondary text: #334155 */
+        --color-slate-400: 100 116 139;  /* Muted text: #64748b */
+        --color-slate-500: 148 163 184;  /* Inactive text / placeholder: #94a3b8 */
+        --color-slate-600: 203 213 225;  /* Strong border: #cbd5e1 */
+        --color-slate-700: 226 232 240;  /* Standard border: #e2e8f0 */
+        --color-slate-800: 241 245 249;  /* Subtle surface / badge: #f1f5f9 */
+        --color-slate-900: 255 255 255;  /* Card / Container / Nav / Sidebar: #ffffff */
+        --color-slate-950: 248 250 252;  /* Canvas background: #f8fafc */
+
+        color-scheme: light;
+    }
+
+    /* Dark Theme */
+    html.dark {
+        --color-slate-50: 248 250 252;
+        --color-slate-100: 241 245 249;  /* Primary text: #f1f5f9 */
+        --color-slate-200: 226 232 240;  /* Deep text: #e2e8f0 */
+        --color-slate-300: 203 213 225;  /* Secondary text: #cbd5e1 */
+        --color-slate-400: 148 163 184;  /* Muted text: #94a3b8 */
+        --color-slate-500: 100 116 139;  /* Inactive text: #64748b */
+        --color-slate-600: 71 85 105;    /* Strong border: #475569 */
+        --color-slate-700: 51 65 85;     /* Standard border: #334155 */
+        --color-slate-800: 30 41 59;     /* Subtle surface / badge: #1e293b */
+        --color-slate-900: 15 23 42;     /* Card / Container / Nav / Sidebar: #0f172a */
+        --color-slate-950: 2 6 23;       /* Canvas background: #020617 */
+
+        color-scheme: dark;
+    }
+}
+
+/* ========================================================
+   LIGHT MODE RULES (Flat standard CSS selectors)
+   ======================================================== */
+
+/* 1. All Form Inputs, Selects, and Textareas in Light Mode */
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea,
+html.light input,
+html.light select,
+html.light textarea {
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder,
+html.light input::placeholder,
+html.light textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+html:not(.dark) input:focus,
+html:not(.dark) select:focus,
+html:not(.dark) textarea:focus,
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2) !important;
+    outline: none !important;
+}
+
+/* 2. Headings & Text that had hardcoded text-white */
+html:not(.dark) h1.text-white,
+html:not(.dark) h2.text-white,
+html:not(.dark) h3.text-white,
+html:not(.dark) h4.text-white,
+html:not(.dark) th.text-white,
+html:not(.dark) td.text-white,
+html:not(.dark) label.text-white,
+html:not(.dark) dt.text-white,
+html:not(.dark) span.text-white:not([class*="bg-"]):not([class*="from-"]):not([class*="to-"]),
+html:not(.dark) p.text-white:not([class*="bg-"]),
+html:not(.dark) div.text-white:not([class*="bg-"]):not([class*="from-"]):not([class*="to-"]),
+html:not(.dark) a.text-white:not([class*="bg-emerald"]):not([class*="bg-rose"]):not([class*="bg-red"]):not([class*="bg-cyan"]):not([class*="bg-blue"]):not([class*="bg-indigo"]):not([class*="bg-amber"]):not([class*="bg-purple"]),
+html.light h1.text-white,
+html.light h2.text-white,
+html.light h3.text-white,
+html.light h4.text-white,
+html.light th.text-white,
+html.light td.text-white,
+html.light label.text-white,
+html.light dt.text-white,
+html.light span.text-white:not([class*="bg-"]):not([class*="from-"]):not([class*="to-"]),
+html.light p.text-white:not([class*="bg-"]),
+html.light div.text-white:not([class*="bg-"]):not([class*="from-"]):not([class*="to-"]),
+html.light a.text-white:not([class*="bg-emerald"]):not([class*="bg-rose"]):not([class*="bg-red"]):not([class*="bg-cyan"]):not([class*="bg-blue"]):not([class*="bg-indigo"]):not([class*="bg-amber"]):not([class*="bg-purple"]) {
+    color: #0f172a !important;
+}
+
+/* Hover states for navigation links */
+html:not(.dark) a:hover.text-white:not([class*="bg-emerald"]):not([class*="bg-rose"]),
+html.light a:hover.text-white:not([class*="bg-emerald"]):not([class*="bg-rose"]) {
+    color: #059669 !important;
+}
+
+/* 3. Cards & Surfaces in Light Mode */
+html:not(.dark) .bg-slate-900,
+html:not(.dark) [class*="bg-slate-900/"],
+html.light .bg-slate-900,
+html.light [class*="bg-slate-900/"] {
+    border-color: #e2e8f0;
+    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+}
+
+/* Header & Sidebar in Light Mode */
+html:not(.dark) header.bg-slate-900\/90,
+html:not(.dark) header.bg-slate-900\/70,
+html:not(.dark) header.bg-slate-900\/50,
+html.light header.bg-slate-900\/90,
+html.light header.bg-slate-900\/70,
+html.light header.bg-slate-900\/50 {
+    border-bottom-color: #e2e8f0 !important;
+    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+}
+
+html:not(.dark) aside.bg-slate-900,
+html.light aside.bg-slate-900 {
+    border-right-color: #e2e8f0 !important;
+    box-shadow: 1px 0 3px 0 rgba(15, 23, 42, 0.03);
+}
+
+/* 4. Guest / Auth Pages Card in Light Mode */
+html:not(.dark) body.bg-slate-900,
+html.light body.bg-slate-900 {
+    background-color: #f8fafc !important;
+}
+
+html:not(.dark) .w-full.sm\:max-w-md.bg-slate-800\/90,
+html.light .w-full.sm\:max-w-md.bg-slate-800\/90 {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* 5. Floating Menus & Dropdowns in Light Mode */
+html:not(.dark) .bg-slate-800.shadow-xl,
+html:not(.dark) .bg-slate-800[class*="shadow"],
+html.light .bg-slate-800.shadow-xl,
+html.light .bg-slate-800[class*="shadow"] {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* 6. Status Badges Text Contrast in Light Mode */
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-400,
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+    color: #059669 !important;
+}
+
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-400,
+html.light .text-amber-300,
+html.light .text-amber-400 {
+    color: #d97706 !important;
+}
+
+html:not(.dark) .text-rose-300,
+html:not(.dark) .text-rose-400,
+html.light .text-rose-300,
+html.light .text-rose-400 {
+    color: #e11d48 !important;
+}
+
+html:not(.dark) .text-indigo-300,
+html:not(.dark) .text-indigo-400,
+html.light .text-indigo-300,
+html.light .text-indigo-400 {
+    color: #4f46e5 !important;
+}
+
+html:not(.dark) .text-cyan-300,
+html:not(.dark) .text-cyan-400,
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+    color: #0891b2 !important;
+}
+
+html:not(.dark) .text-blue-300,
+html:not(.dark) .text-blue-400,
+html.light .text-blue-300,
+html.light .text-blue-400 {
+    color: #2563eb !important;
+}
+
+/* 7. Modal & Drawer Darkening Overlays */
+html:not(.dark) .fixed.inset-0.backdrop-blur-sm,
+html:not(.dark) .fixed.inset-0[class*="bg-slate-950"],
+html.light .fixed.inset-0.backdrop-blur-sm,
+html.light .fixed.inset-0[class*="bg-slate-950"] {
+    background-color: rgba(15, 23, 42, 0.55) !important;
+}
+
+/* 8. Dashboard Hero Banner in Light Mode */
+html:not(.dark) .bg-gradient-to-r.from-emerald-950\/60,
+html.light .bg-gradient-to-r.from-emerald-950\/60 {
+    background-image: linear-gradient(to right, rgba(236, 253, 245, 0.95), rgba(240, 253, 250, 0.9), rgba(255, 255, 255, 0.95)) !important;
+    border-color: rgba(16, 185, 129, 0.25) !important;
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.05), 0 2px 4px -2px rgba(16, 185, 129, 0.05) !important;
+}
+
+/* ========================================================
+   DARK MODE RULES (High specificity overrides for dark mode)
+   ======================================================== */
+html.dark input,
+html.dark select,
+html.dark textarea {
+    color: #ffffff !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #64748b !important;
+}
+
+/* ========================================================
+   CUSTOM SCROLLBAR
+   ======================================================== */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 9999px;
+}
+
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.45);
+}
+
+html:not(.dark) .custom-scrollbar::-webkit-scrollbar-thumb,
+html.light .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.25);
+    border-radius: 9999px;
+}
+
+html:not(.dark) .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+html.light .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.45);
+}
