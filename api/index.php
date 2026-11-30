@@ -14,5 +14,12 @@ foreach ($tmpDirs as $dir) {
     }
 }
 
+// Copy pre-seeded SQLite database to writable /tmp if not already present
+$sqliteSource = __DIR__.'/../database/database.sqlite';
+$sqliteDest = '/tmp/database.sqlite';
+if (! file_exists($sqliteDest) && file_exists($sqliteSource)) {
+    @copy($sqliteSource, $sqliteDest);
+}
+
 // Forward Vercel Serverless Function requests to Laravel front controller
 require __DIR__.'/../public/index.php';
