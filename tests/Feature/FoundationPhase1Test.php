@@ -25,13 +25,13 @@ class FoundationPhase1Test extends TestCase
      */
     public function test_seed_data_meets_specifications(): void
     {
-        // 1. Demo accounts
-        $admin = User::where('email', 'admin@demo.test')->first();
-        $this->assertNotNull($admin, 'Akun demo admin harus ada.');
+        // 1. Official operational accounts
+        $admin = User::where('email', 'admin@sagaraoutdoor.com')->first();
+        $this->assertNotNull($admin, 'Akun admin harus ada.');
         $this->assertEquals('admin', $admin->role);
 
-        $staff = User::where('email', 'staf@demo.test')->first();
-        $this->assertNotNull($staff, 'Akun demo staf harus ada.');
+        $staff = User::where('email', 'staf@sagaraoutdoor.com')->first();
+        $this->assertNotNull($staff, 'Akun staf harus ada.');
         $this->assertEquals('staff', $staff->role);
 
         // 2. Categories
@@ -57,17 +57,17 @@ class FoundationPhase1Test extends TestCase
     public function test_admin_can_login_and_access_dashboard(): void
     {
         $response = $this->post('/login', [
-            'email' => 'admin@demo.test',
-            'password' => 'password',
+            'email' => 'admin@sagaraoutdoor.com',
+            'password' => env('SEED_ADMIN_PASSWORD', 'SagaraAdmin!2026'),
         ]);
 
         $this->assertAuthenticated();
         $response->assertRedirect('/dashboard');
 
-        $admin = User::where('email', 'admin@demo.test')->first();
+        $admin = User::where('email', 'admin@sagaraoutdoor.com')->first();
         $dashboardResponse = $this->actingAs($admin)->get('/dashboard');
         $dashboardResponse->assertStatus(200);
-        $dashboardResponse->assertSee('Admin Sagara');
+        $dashboardResponse->assertSee('Owner Sagara Outdoor');
         $dashboardResponse->assertSee('Dasbor');
     }
 
@@ -77,14 +77,14 @@ class FoundationPhase1Test extends TestCase
     public function test_staff_can_login_and_access_dashboard(): void
     {
         $response = $this->post('/login', [
-            'email' => 'staf@demo.test',
-            'password' => 'password',
+            'email' => 'staf@sagaraoutdoor.com',
+            'password' => env('SEED_STAFF_PASSWORD', 'SagaraStaf!2026'),
         ]);
 
         $this->assertAuthenticated();
         $response->assertRedirect('/dashboard');
 
-        $staff = User::where('email', 'staf@demo.test')->first();
+        $staff = User::where('email', 'staf@sagaraoutdoor.com')->first();
         $dashboardResponse = $this->actingAs($staff)->get('/dashboard');
         $dashboardResponse->assertStatus(200);
         $dashboardResponse->assertSee('Staf Konter Sagara');

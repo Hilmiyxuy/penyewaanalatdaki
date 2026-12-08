@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Customer;
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class CustomerSeeder extends Seeder
@@ -13,11 +12,8 @@ class CustomerSeeder extends Seeder
      */
     public function run(): void
     {
-        $demoUser = User::where('email', 'customer@demo.test')->first();
-
         $customers = [
             [
-                'user_id' => $demoUser?->id,
                 'name' => 'Budi Santoso',
                 'identity_number' => '3507111204950001',
                 'phone' => '081234567801',

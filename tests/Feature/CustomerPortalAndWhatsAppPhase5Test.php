@@ -24,7 +24,19 @@ class CustomerPortalAndWhatsAppPhase5Test extends TestCase
 
     protected function getCustomerUser(): User
     {
-        return User::where('role', 'customer')->first() ?? User::factory()->create(['role' => 'customer']);
+        $user = User::where('role', 'customer')->first();
+        if (! $user) {
+            $user = User::factory()->create(['role' => 'customer']);
+            Customer::create([
+                'user_id' => $user->id,
+                'name' => $user->name,
+                'identity_number' => '3507111204959999',
+                'phone' => '081234567899',
+                'address' => 'Jl. Pengujian No. 1, Malang',
+            ]);
+        }
+
+        return $user;
     }
 
     protected function getStaffUser(): User

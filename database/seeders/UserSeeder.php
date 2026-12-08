@@ -14,31 +14,21 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@demo.test'],
+            ['email' => 'admin@sagaraoutdoor.com'],
             [
-                'name' => 'Admin Sagara',
-                'password' => Hash::make('password'),
+                'name' => 'Owner Sagara Outdoor',
+                'password' => Hash::make(env('SEED_ADMIN_PASSWORD', 'SagaraAdmin!2026')),
                 'role' => 'admin',
                 'email_verified_at' => now(),
             ]
         );
 
         User::updateOrCreate(
-            ['email' => 'staf@demo.test'],
+            ['email' => 'staf@sagaraoutdoor.com'],
             [
                 'name' => 'Staf Konter Sagara',
-                'password' => Hash::make('password'),
+                'password' => Hash::make(env('SEED_STAFF_PASSWORD', 'SagaraStaf!2026')),
                 'role' => 'staff',
-                'email_verified_at' => now(),
-            ]
-        );
-
-        User::updateOrCreate(
-            ['email' => 'customer@demo.test'],
-            [
-                'name' => 'Budi Santoso',
-                'password' => Hash::make('password'),
-                'role' => 'customer',
                 'email_verified_at' => now(),
             ]
         );

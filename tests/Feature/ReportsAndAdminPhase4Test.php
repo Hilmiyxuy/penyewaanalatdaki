@@ -180,14 +180,14 @@ class ReportsAndAdminPhase4Test extends TestCase
 
         $response = $this->actingAs($admin)->post('/users', [
             'name' => 'Budi Staf Baru',
-            'email' => 'budi.baru@demo.test',
+            'email' => 'budi.baru@sagaraoutdoor.com',
             'role' => 'staff',
             'password' => 'secret123',
         ]);
 
         $response->assertRedirect('/users');
         $this->assertDatabaseHas('users', [
-            'email' => 'budi.baru@demo.test',
+            'email' => 'budi.baru@sagaraoutdoor.com',
             'name' => 'Budi Staf Baru',
             'role' => 'staff',
         ]);
@@ -225,7 +225,7 @@ class ReportsAndAdminPhase4Test extends TestCase
         $admin = $this->getAdmin();
         $tempUser = User::create([
             'name' => 'Pengguna Dihapus',
-            'email' => 'dihapus@demo.test',
+            'email' => 'dihapus@sagaraoutdoor.com',
             'role' => 'staff',
             'password' => bcrypt('password'),
         ]);

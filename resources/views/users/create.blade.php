@@ -44,7 +44,7 @@
                         Alamat Email (Username Login) <span class="text-rose-400">*</span>
                     </label>
                     <input type="email" id="email" name="email" value="{{ old('email') }}" required
-                           placeholder="nama@demo.test"
+                           placeholder="nama@sagaraoutdoor.com"
                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-emerald-500 focus:border-emerald-500">
                     @error('email')
                         <p class="text-rose-400 text-xs mt-1">{{ $message }}</p>
