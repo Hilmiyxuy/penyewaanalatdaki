@@ -5,12 +5,14 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerBookingController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerPurchaseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinanceReportController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RentalController;
 use App\Http\Controllers\RepairController;
+use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\StockAdjustmentController;
 use App\Http\Controllers\UserController;
@@ -100,6 +102,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/repairs', [RepairController::class, 'index'])->name('repairs.index');
         Route::post('/repairs/{item}/complete', [RepairController::class, 'complete'])->name('repairs.complete');
         Route::post('/repairs/{item}/afkir', [RepairController::class, 'afkir'])->name('repairs.afkir');
+
+        // 5. Penjualan Barang (Beli Putus)
+        Route::get('/sales', [SaleController::class, 'index'])->name('sales.index');
+        Route::get('/sales/create', [SaleController::class, 'create'])->name('sales.create');
+        Route::post('/sales', [SaleController::class, 'store'])->name('sales.store');
+        Route::get('/sales/{sale}', [SaleController::class, 'show'])->name('sales.show');
+        Route::post('/sales/{sale}/confirm', [SaleController::class, 'confirm'])->name('sales.confirm');
+        Route::post('/sales/{sale}/cancel', [SaleController::class, 'cancel'])->name('sales.cancel');
     });
 
     // ==========================================
@@ -131,12 +141,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/my/bookings/{rental}', [CustomerBookingController::class, 'show'])->name('my.bookings.show');
     Route::get('/my/bookings/{rental}/receipt', [CustomerBookingController::class, 'receipt'])->name('my.bookings.receipt');
     Route::post('/my/bookings/{rental}/cancel', [CustomerBookingController::class, 'cancel'])->name('my.bookings.cancel');
+
+    // Portal Pembelian Barang Pelanggan (Beli Putus)
+    Route::get('/my/purchases', [CustomerPurchaseController::class, 'index'])->name('my.purchases.index');
+    Route::get('/my/purchases/create', [CustomerPurchaseController::class, 'create'])->name('my.purchases.create');
+    Route::post('/my/purchases', [CustomerPurchaseController::class, 'store'])->name('my.purchases.store');
+    Route::get('/my/purchases/{sale}', [CustomerPurchaseController::class, 'show'])->name('my.purchases.show');
+    Route::post('/my/purchases/{sale}/cancel', [CustomerPurchaseController::class, 'cancel'])->name('my.purchases.cancel');
 });
 
 // ==========================================
 // FASE 5: KATALOG PUBLIK & CEK KETERSEDIAAN ALAT
 // ==========================================
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
+Route::get('/shop', [CatalogController::class, 'shop'])->name('shop.index');
 Route::get('/catalog/availability', [CatalogController::class, 'availability'])->name('catalog.availability');
 
 require __DIR__.'/auth.php';

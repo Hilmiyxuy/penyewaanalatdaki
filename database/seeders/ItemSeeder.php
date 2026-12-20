@@ -84,6 +84,7 @@ class ItemSeeder extends Seeder
             // 6. Jaket Gorpcore (20-30K -> 25K)
             [
                 'category_id' => $categories['Pakaian'],
+                'size' => 'M, L, XL',
                 'code' => 'JKT-001',
                 'name' => 'Jaket Gorpcore Waterproof',
                 'description' => 'Jaket outdoor gorpcore tahan air (waterproof) dan tahan angin (windproof) dengan penutup kepala terpadu.',
@@ -97,6 +98,7 @@ class ItemSeeder extends Seeder
             // 7. Jaket Puffer (20-30K -> 25K)
             [
                 'category_id' => $categories['Pakaian'],
+                'size' => 'M, L, XL',
                 'code' => 'JKT-002',
                 'name' => 'Jaket Puffer Down Hangat',
                 'description' => 'Jaket puffer insulasi bulu hangat untuk menghadapi cuaca dingin ekstrem di area camp malam hari.',
@@ -110,6 +112,7 @@ class ItemSeeder extends Seeder
             // 8. Baselayer Cewe (15K)
             [
                 'category_id' => $categories['Pakaian'],
+                'size' => 'M, L',
                 'code' => 'BSL-001',
                 'name' => 'Baselayer Cewe Quickdry',
                 'description' => 'Pakaian dalaman teknikal wanita berpori, menyerap keringat dan menjaga sirkulasi udara optimal.',
@@ -123,6 +126,7 @@ class ItemSeeder extends Seeder
             // 9. Baselayer Cowo (10K)
             [
                 'category_id' => $categories['Pakaian'],
+                'size' => 'M, L, XL',
                 'code' => 'BSL-002',
                 'name' => 'Baselayer Cowo Quickdry',
                 'description' => 'Pakaian dalaman teknikal pria stretch quickdry, elastis dan nyaman untuk mobilitas tinggi saat mendaki.',
@@ -136,6 +140,7 @@ class ItemSeeder extends Seeder
             // 10. Sepatu Hiking/Running (20K)
             [
                 'category_id' => $categories['Pakaian'],
+                'size' => '39 - 43',
                 'code' => 'SPT-001',
                 'name' => 'Sepatu Hiking / Running',
                 'description' => 'Sepatu gunung dan trail running dengan sol tapak kasar mencengkeram kuat (anti-slip) di medan licin dan berbatu.',
@@ -149,6 +154,7 @@ class ItemSeeder extends Seeder
             // 11. Celana Tracking (10-20K -> 15K)
             [
                 'category_id' => $categories['Pakaian'],
+                'size' => 'M, L, XL',
                 'code' => 'CLN-001',
                 'name' => 'Celana Tracking Quickdry',
                 'description' => 'Celana panjang pendakian bahan quickdry fleksibel, ringan dan cepat kering ketika terkena embun pagi.',
@@ -328,9 +334,10 @@ class ItemSeeder extends Seeder
                 'replacement_value' => 50000,
                 'is_active' => true,
             ],
-            // 25. Emergency Blanket (10K)
+            // 25. Emergency Blanket (10K) - DIJUAL
             [
                 'category_id' => $categories['Aksesori'],
+                'type' => 'sale',
                 'code' => 'EMG-001',
                 'name' => 'Emergency Blanket Thermal',
                 'description' => 'Selimut darurat bahan foil aluminium pemantul panas tubuh hingga 90% untuk pencegahan hipotermia darurat.',
@@ -341,9 +348,11 @@ class ItemSeeder extends Seeder
                 'replacement_value' => 35000,
                 'is_active' => true,
             ],
-            // 26. Jas Hujan (8K)
+            // 26. Jas Hujan (8K) - DIJUAL
             [
                 'category_id' => $categories['Pakaian'],
+                'type' => 'sale',
+                'size' => 'All Size (Fit to XL)',
                 'code' => 'JSH-001',
                 'name' => 'Jas Hujan Outdoor Waterproof',
                 'description' => 'Jas hujan ponco/setelan tahan air badai dan angin kencang, perlengkapan wajib keselamatan pendakian.',
@@ -367,9 +376,10 @@ class ItemSeeder extends Seeder
                 'replacement_value' => 25000,
                 'is_active' => true,
             ],
-            // 28. Hand Warmer (13K)
+            // 28. Hand Warmer (13K) - DIJUAL
             [
                 'category_id' => $categories['Aksesori'],
+                'type' => 'sale',
                 'code' => 'HWR-001',
                 'name' => 'Hand Warmer Pad Penghangat Tubuh',
                 'description' => 'Bantalan penghangat saku instan tahan 8-10 jam untuk menghangatkan tangan dan tubuh saat suhu sangat dingin.',
@@ -380,9 +390,10 @@ class ItemSeeder extends Seeder
                 'replacement_value' => 20000,
                 'is_active' => true,
             ],
-            // 29. Baterai ABC/pasang (5K)
+            // 29. Baterai ABC/pasang (5K) - DIJUAL
             [
                 'category_id' => $categories['Penerangan'],
+                'type' => 'sale',
                 'code' => 'BAT-001',
                 'name' => 'Baterai ABC Alkaline (1 Pasang)',
                 'description' => 'Sepasang baterai alkaline berkualitas tahan lama untuk daya senter kepala (headlamp) dan lentera tenda.',

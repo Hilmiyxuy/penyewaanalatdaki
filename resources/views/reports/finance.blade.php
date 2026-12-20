@@ -264,5 +264,69 @@
                 </div>
             @endif
         </div>
+
+        <!-- Ringkasan & Rincian Penjualan Barang (Beli Putus) -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                        <span>Pendapatan Penjualan Barang (Beli Putus)</span>
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Rekap penjualan Jas Hujan, Hand Warmer, Emergency Blanket, dan Baterai pada periode ini.</p>
+                </div>
+                <div class="text-left sm:text-right">
+                    <span class="text-xs text-slate-400 block">Total Omzet Penjualan ({{ $summary['total_sales_count'] ?? 0 }} transaksi)</span>
+                    <span class="text-lg font-extrabold font-mono text-amber-400">
+                        Rp {{ number_format($summary['total_sales'] ?? 0, 0, ',', '.') }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-300">
+                    <thead class="text-[11px] uppercase tracking-wider text-slate-400 bg-slate-950/70 border-b border-slate-800">
+                        <tr>
+                            <th class="py-3 px-4">Kode</th>
+                            <th class="py-3 px-4">Pembeli</th>
+                            <th class="py-3 px-4">Item Terjual</th>
+                            <th class="py-3 px-4">Tanggal</th>
+                            <th class="py-3 px-4 text-center">Metode</th>
+                            <th class="py-3 px-4 text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60">
+                        @forelse($salesList ?? [] as $sale)
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="py-3 px-4 font-mono font-bold text-amber-400">
+                                    <a href="{{ route('sales.show', $sale) }}" class="hover:underline">{{ $sale->code }}</a>
+                                </td>
+                                <td class="py-3 px-4 text-white font-medium">{{ $sale->buyer_name }}</td>
+                                <td class="py-3 px-4">
+                                    @foreach($sale->items as $si)
+                                        <div>{{ $si->item?->name }} &times; {{ $si->quantity }}</div>
+                                    @endforeach
+                                </td>
+                                <td class="py-3 px-4 text-slate-400">{{ $sale->created_at->format('d/m/Y H:i') }}</td>
+                                <td class="py-3 px-4 text-center">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-semibold {{ $sale->payment_method === 'transfer' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-slate-700 text-slate-300' }}">
+                                        {{ $sale->payment_method === 'transfer' ? 'QRIS' : 'TUNAI' }}
+                                    </span>
+                                </td>
+                                <td class="py-3 px-4 text-right font-mono font-bold text-emerald-400">
+                                    Rp {{ number_format($sale->total_amount, 0, ',', '.') }}
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="py-6 text-center text-slate-500">
+                                    Belum ada transaksi penjualan barang selesai pada periode ini.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </x-app-layout>

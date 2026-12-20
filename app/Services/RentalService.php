@@ -116,6 +116,14 @@ class RentalService
             ]);
         }
 
+        $itemIds = collect($itemsWithQty)->pluck('item_id')->filter()->unique();
+        $saleOnlyItem = Item::whereIn('id', $itemIds)->where('type', 'sale')->first();
+        if ($saleOnlyItem) {
+            throw ValidationException::withMessages([
+                'items' => "Barang '{$saleOnlyItem->name}' hanya untuk dijual (beli putus), silakan transaksi melalui menu Pembelian Barang.",
+            ]);
+        }
+
         // Cek ketersediaan stok berdasarkan rentang tanggal sewa (cegah double-booking)
         $availability = $this->availabilityService->checkAvailability($itemsWithQty, $startDate, $endDate);
         if (! $availability['is_available']) {

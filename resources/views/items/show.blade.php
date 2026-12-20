@@ -65,6 +65,28 @@
                     </div>
 
                     <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                        <span class="text-xs uppercase font-semibold text-slate-400">Tipe Barang</span>
+                        @if($item->isForSale())
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                Dijual (Beli Putus)
+                            </span>
+                        @else
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                Alat Sewa Harian
+                            </span>
+                        @endif
+                    </div>
+
+                    @if($item->size)
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                            <span class="text-xs uppercase font-semibold text-slate-400">Ukuran Tersedia</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                                {{ $item->size }}
+                            </span>
+                        </div>
+                    @endif
+
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-800">
                         <span class="text-xs uppercase font-semibold text-slate-400">Status Operasional</span>
                         @if($item->is_active)
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">

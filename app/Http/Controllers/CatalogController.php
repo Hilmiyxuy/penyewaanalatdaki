@@ -16,7 +16,7 @@ class CatalogController extends Controller
     ) {}
 
     /**
-     * Tampilkan katalog publik alat pendakian gunung.
+     * Tampilkan katalog publik alat pendakian gunung (disewakan).
      */
     public function index(Request $request): View
     {
@@ -25,10 +25,11 @@ class CatalogController extends Controller
         $sortBy = $request->input('sort', 'default');
 
         $categories = Category::withCount(['items' => function ($q) {
-            $q->where('is_active', true);
+            $q->where('is_active', true)->where('type', 'rent');
         }])->orderBy('name')->get();
 
         $query = Item::with('category')
+            ->rentable()
             ->where('is_active', true)
             ->when($categoryId, function ($q, $cat) {
                 return $q->where('category_id', $cat);
@@ -49,13 +50,64 @@ class CatalogController extends Controller
         };
 
         $items = $query->paginate(12)->withQueryString();
+        $saleItemsCount = Item::sellable()->where('is_active', true)->count();
 
         return view('catalog.index', compact(
             'items',
             'categories',
             'categoryId',
             'search',
-            'sortBy'
+            'sortBy',
+            'saleItemsCount'
+        ));
+    }
+
+    /**
+     * Tampilkan katalog publik perlengkapan yang dijual (beli putus, bukan sewa).
+     */
+    public function shop(Request $request): View
+    {
+        $categoryId = $request->input('category');
+        $search = $request->input('search');
+        $sortBy = $request->input('sort', 'default');
+
+        $categories = Category::withCount(['items' => function ($q) {
+            $q->where('is_active', true)->where('type', 'sale');
+        }])->whereHas('items', function ($q) {
+            $q->where('is_active', true)->where('type', 'sale');
+        })->orderBy('name')->get();
+
+        $query = Item::with('category')
+            ->sellable()
+            ->where('is_active', true)
+            ->when($categoryId, function ($q, $cat) {
+                return $q->where('category_id', $cat);
+            })
+            ->when($search, function ($q, $search) {
+                return $q->where(function ($sub) use ($search) {
+                    $sub->where('name', 'like', "%{$search}%")
+                        ->orWhere('code', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%");
+                });
+            });
+
+        match ($sortBy) {
+            'price_asc' => $query->orderBy('daily_price', 'asc'),
+            'price_desc' => $query->orderBy('daily_price', 'desc'),
+            'name_asc' => $query->orderBy('name', 'asc'),
+            default => $query->orderBy('name'),
+        };
+
+        $items = $query->paginate(12)->withQueryString();
+        $rentItemsCount = Item::rentable()->where('is_active', true)->count();
+
+        return view('catalog.shop', compact(
+            'items',
+            'categories',
+            'categoryId',
+            'search',
+            'sortBy',
+            'rentItemsCount'
         ));
     }
 
@@ -85,6 +137,7 @@ class CatalogController extends Controller
                 $duration = $diff > 0 ? $diff : 1;
 
                 $items = Item::with('category')
+                    ->rentable()
                     ->where('is_active', true)
                     ->when($categoryId, function ($q, $cat) {
                         return $q->where('category_id', $cat);

@@ -14,6 +14,8 @@ class Item extends Model
 
     protected $fillable = [
         'category_id',
+        'type',
+        'size',
         'code',
         'name',
         'description',
@@ -46,9 +48,46 @@ class Item extends Model
         return $this->hasMany(RentalItem::class);
     }
 
+    public function saleItems(): HasMany
+    {
+        return $this->hasMany(SaleItem::class);
+    }
+
     public function stockAdjustments(): HasMany
     {
         return $this->hasMany(StockAdjustment::class)->latest();
+    }
+
+    /**
+     * Scope item yang disewakan.
+     */
+    public function scopeRentable($query)
+    {
+        return $query->where('type', 'rent');
+    }
+
+    /**
+     * Scope barang yang dijual (beli putus).
+     */
+    public function scopeSellable($query)
+    {
+        return $query->where('type', 'sale');
+    }
+
+    /**
+     * Cek apakah item bertipe barang dijual.
+     */
+    public function isForSale(): bool
+    {
+        return $this->type === 'sale';
+    }
+
+    /**
+     * Cek apakah item bertipe barang disewa.
+     */
+    public function isForRent(): bool
+    {
+        return ($this->type ?? 'rent') === 'rent';
     }
 
     /**

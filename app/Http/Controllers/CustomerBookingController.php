@@ -85,6 +85,7 @@ class CustomerBookingController extends Controller
         $customer = $user->customer;
 
         $items = Item::with('category')
+            ->rentable()
             ->where('is_active', true)
             ->orderBy('category_id')
             ->orderBy('name')

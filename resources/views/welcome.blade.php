@@ -45,7 +45,11 @@
                 <div class="flex items-center space-x-2 sm:space-x-3">
                     <a href="{{ route('catalog.index') }}"
                        class="text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800 transition">
-                        Katalog Alat
+                        Alat Sewa
+                    </a>
+                    <a href="{{ route('shop.index') }}"
+                       class="text-xs font-semibold text-amber-300 hover:text-amber-200 px-3 py-2 rounded-lg hover:bg-slate-800 transition">
+                        Barang Dijual
                     </a>
                     <a href="{{ route('catalog.availability') }}"
                        class="hidden sm:inline-block text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800 transition">
@@ -106,7 +110,15 @@
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
                         </svg>
-                        Jelajahi Katalog Alat
+                        Katalog Alat Sewa
+                    </a>
+
+                    <a href="{{ route('shop.index') }}"
+                       class="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-amber-600 hover:bg-amber-500 transition shadow-xl shadow-amber-900/30 flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        Barang Dijual (Beli Putus)
                     </a>
 
                     <a href="{{ route('catalog.availability') }}"

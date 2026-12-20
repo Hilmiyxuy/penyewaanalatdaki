@@ -24,7 +24,7 @@ class RentalSeeder extends Seeder
         $staffList = [$admin->id, $staff->id];
 
         $customers = Customer::all();
-        $items = Item::all();
+        $items = Item::rentable()->get();
 
         if ($customers->isEmpty() || $items->isEmpty()) {
             return;

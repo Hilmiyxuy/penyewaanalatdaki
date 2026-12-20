@@ -46,6 +46,11 @@
             </div>
 
             <div class="flex items-center space-x-2 sm:space-x-3">
+                <a href="{{ route('shop.index') }}"
+                   class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold text-amber-300 bg-amber-950/40 border border-amber-500/30 hover:bg-amber-900/30 transition">
+                    Barang Dijual
+                </a>
+
                 <a href="{{ route('catalog.index') }}"
                    class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
                     <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -221,7 +226,12 @@
                                     </td>
                                     <td class="py-3.5 px-4">
                                         <div class="font-bold text-white">{{ $item->name }}</div>
-                                        <div class="text-[11px] text-slate-400 truncate max-w-xs">{{ $item->description }}</div>
+                                        @if($item->size)
+                                            <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                                                Ukuran: {{ $item->size }}
+                                            </span>
+                                        @endif
+                                        <div class="text-[11px] text-slate-400 truncate max-w-xs mt-0.5">{{ $item->description }}</div>
                                     </td>
                                     <td class="py-3.5 px-4 whitespace-nowrap">
                                         <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">

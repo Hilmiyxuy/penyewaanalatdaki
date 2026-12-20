@@ -103,6 +103,16 @@
                     </select>
                 </div>
 
+                <div class="w-full sm:w-44">
+                    <select name="type"
+                            onchange="this.form.submit()"
+                            class="w-full px-3 py-2 bg-slate-800/80 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+                        <option value="">Semua Tipe</option>
+                        <option value="rent" {{ ($type ?? '') === 'rent' ? 'selected' : '' }}>Alat Sewa</option>
+                        <option value="sale" {{ ($type ?? '') === 'sale' ? 'selected' : '' }}>Barang Dijual</option>
+                    </select>
+                </div>
+
                 <div class="w-full sm:w-48">
                     <select name="status"
                             onchange="this.form.submit()"
@@ -114,7 +124,7 @@
                     </select>
                 </div>
 
-                @if($search || $categoryId || $status)
+                @if($search || $categoryId || $status || ($type ?? ''))
                     <a href="{{ route('items.index') }}"
                        class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 transition">
                         Reset Filter
@@ -155,10 +165,20 @@
                                             </div>
                                         @endif
                                         <div>
-                                            <div class="flex items-center space-x-2">
+                                            <div class="flex flex-wrap items-center gap-1.5">
                                                 <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-slate-800 text-emerald-400 border border-slate-700">
                                                     {{ $item->code }}
                                                 </span>
+                                                @if($item->isForSale())
+                                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                                        DIJUAL
+                                                    </span>
+                                                @endif
+                                                @if($item->size)
+                                                    <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                                                        {{ $item->size }}
+                                                    </span>
+                                                @endif
                                                 <a href="{{ route('items.show', $item) }}" class="font-semibold text-white hover:text-emerald-400 transition">
                                                     {{ $item->name }}
                                                 </a>
@@ -175,8 +195,15 @@
                                     </span>
                                 </td>
                                 <td class="px-6 py-4">
-                                    <p class="font-bold text-emerald-400">@rupiah($item->daily_price)</p>
-                                    <p class="text-[11px] text-slate-400 mt-0.5">Denda: @rupiah($item->replacement_value)</p>
+                                    <p class="font-bold {{ $item->isForSale() ? 'text-amber-400' : 'text-emerald-400' }}">
+                                        @rupiah($item->daily_price)
+                                        <span class="text-[11px] font-normal text-slate-400">{{ $item->isForSale() ? '/ pcs' : '/ hari' }}</span>
+                                    </p>
+                                    @if(!$item->isForSale())
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Denda: @rupiah($item->replacement_value)</p>
+                                    @else
+                                        <p class="text-[11px] text-amber-400/80 mt-0.5">Harga Beli Putus</p>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4">
                                     <div class="flex items-center justify-center space-x-1.5 text-xs font-medium">
@@ -296,10 +323,16 @@
                                 <a href="{{ route('items.show', $item) }}" class="font-bold text-white text-sm hover:text-emerald-400 transition block mt-0.5 truncate">
                                     {{ $item->name }}
                                 </a>
-                                <div class="flex items-center gap-2 mt-0.5 text-xs">
+                                <div class="flex items-center gap-2 mt-0.5 text-xs flex-wrap">
                                     <span class="text-slate-400">{{ $item->category->name }}</span>
+                                    @if($item->isForSale())
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300">DIJUAL</span>
+                                    @endif
+                                    @if($item->size)
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/15 text-indigo-300">{{ $item->size }}</span>
+                                    @endif
                                     <span class="text-slate-600">&bull;</span>
-                                    <span class="font-bold text-emerald-400">@rupiah($item->daily_price)<span class="text-[10px] text-slate-400 font-normal">/hari</span></span>
+                                    <span class="font-bold {{ $item->isForSale() ? 'text-amber-400' : 'text-emerald-400' }}">@rupiah($item->daily_price)<span class="text-[10px] text-slate-400 font-normal">{{ $item->isForSale() ? '/pcs' : '/hari' }}</span></span>
                                 </div>
                             </div>
                         </div>

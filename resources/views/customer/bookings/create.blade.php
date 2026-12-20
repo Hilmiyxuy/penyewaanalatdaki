@@ -242,7 +242,7 @@
                                     <option value="">-- Pilih Alat Pendakian --</option>
                                     @foreach($items as $it)
                                         <option value="{{ $it->id }}">
-                                            [{{ $it->code }}] {{ $it->name }} &bull; Rp {{ number_format($it->daily_price, 0, ',', '.') }}/hari (Stok: {{ $it->total_stock }})
+                                            [{{ $it->code }}] {{ $it->name }}{{ $it->size ? ' (Ukuran: '.$it->size.')' : '' }} &bull; Rp {{ number_format($it->daily_price, 0, ',', '.') }}/hari (Stok: {{ $it->total_stock }})
                                         </option>
                                     @endforeach
                                 </select>

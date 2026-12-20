@@ -22,6 +22,7 @@ class ItemController extends Controller
         $search = $request->input('search');
         $categoryId = $request->input('category_id');
         $status = $request->input('status');
+        $type = $request->input('type');
 
         $query = Item::with('category')
             ->when($search, function ($q, $search) {
@@ -33,6 +34,9 @@ class ItemController extends Controller
             })
             ->when($categoryId, function ($q, $categoryId) {
                 return $q->where('category_id', $categoryId);
+            })
+            ->when($type, function ($q, $type) {
+                return $q->where('type', $type);
             })
             ->when($status !== null && $status !== '', function ($q) use ($status) {
                 if ($status === 'active') {
@@ -70,7 +74,8 @@ class ItemController extends Controller
             'totalRentedStock',
             'search',
             'categoryId',
-            'status'
+            'status',
+            'type'
         ));
     }
 
@@ -91,6 +96,8 @@ class ItemController extends Controller
     {
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
+            'type' => ['nullable', 'in:rent,sale'],
+            'size' => ['nullable', 'string', 'max:100'],
             'code' => ['required', 'string', 'max:50', 'unique:items,code'],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:2000'],
@@ -122,6 +129,8 @@ class ItemController extends Controller
 
             $item = Item::create([
                 'category_id' => $validated['category_id'],
+                'type' => $validated['type'] ?? 'rent',
+                'size' => ! empty($validated['size']) ? trim($validated['size']) : null,
                 'code' => strtoupper(trim($validated['code'])),
                 'name' => trim($validated['name']),
                 'description' => $validated['description'] ?? null,
@@ -208,6 +217,8 @@ class ItemController extends Controller
     {
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
+            'type' => ['nullable', 'in:rent,sale'],
+            'size' => ['nullable', 'string', 'max:100'],
             'code' => ['required', 'string', 'max:50', 'unique:items,code,'.$item->id],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:2000'],
@@ -239,6 +250,8 @@ class ItemController extends Controller
 
         $item->update([
             'category_id' => $validated['category_id'],
+            'type' => $validated['type'] ?? $item->type ?? 'rent',
+            'size' => ! empty($validated['size']) ? trim($validated['size']) : null,
             'code' => strtoupper(trim($validated['code'])),
             'name' => trim($validated['name']),
             'description' => $validated['description'] ?? null,

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Payment;
 use App\Models\Rental;
+use App\Models\Sale;
 use App\Models\Setting;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -200,6 +201,16 @@ class FinanceReportController extends Controller
         // Total pendapatan bersih toko (pendapatan kotor dikurangi deposit yang keluar)
         $summary['net_revenue'] = $summary['total_gross'];
 
+        // Rekap penjualan barang (beli putus) pada periode yang sama
+        $salesQuery = Sale::with('items.item')
+            ->where('status', 'selesai')
+            ->whereDate('created_at', '>=', $startDate)
+            ->whereDate('created_at', '<=', $endDate);
+
+        $summary['total_sales_count'] = (clone $salesQuery)->count();
+        $summary['total_sales'] = (float) (clone $salesQuery)->sum('total_amount');
+        $salesList = (clone $salesQuery)->orderByDesc('created_at')->get();
+
         // Breakdown metode pembayaran (Tunai vs Transfer)
         $paymentMethods = (clone $baseQuery)
             ->select('payment_method', DB::raw('SUM(paid_amount) as total'))
@@ -226,6 +237,7 @@ class FinanceReportController extends Controller
             'paymentMethods' => $paymentMethods,
             'rentals' => $rentals,
             'allRentals' => $allRentals,
+            'salesList' => $salesList,
         ];
     }
 }

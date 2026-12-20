@@ -50,6 +50,11 @@ class Customer extends Model
         return $this->hasMany(Rental::class);
     }
 
+    public function sales(): HasMany
+    {
+        return $this->hasMany(Sale::class);
+    }
+
     /**
      * Total seluruh riwayat booking sewa pelanggan seumur hidup.
      */

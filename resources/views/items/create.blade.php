@@ -76,6 +76,30 @@
                                    class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
                         </div>
 
+                        <div>
+                            <label for="type" class="block text-xs uppercase font-semibold tracking-wider text-slate-300 mb-1.5">
+                                Tipe Transaksi <span class="text-rose-400">*</span>
+                            </label>
+                            <select id="type"
+                                    name="type"
+                                    class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+                                <option value="rent" {{ old('type', 'rent') === 'rent' ? 'selected' : '' }}>Disewakan (Rental Harian)</option>
+                                <option value="sale" {{ old('type') === 'sale' ? 'selected' : '' }}>Dijual / Beli Putus (Habis Pakai)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="size" class="block text-xs uppercase font-semibold tracking-wider text-slate-300 mb-1.5">
+                                Ukuran (Untuk Baju / Jaket / Sepatu)
+                            </label>
+                            <input type="text"
+                                   id="size"
+                                   name="size"
+                                   value="{{ old('size') }}"
+                                   placeholder="Contoh: M, L, XL atau 39 - 43"
+                                   class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+                        </div>
+
                         <div class="md:col-span-2">
                             <label for="description" class="block text-xs uppercase font-semibold tracking-wider text-slate-300 mb-1.5">
                                 Deskripsi & Spesifikasi Singkat

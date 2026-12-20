@@ -46,6 +46,14 @@
             </div>
 
             <div class="flex items-center space-x-2 sm:space-x-3">
+                <a href="{{ route('shop.index') }}"
+                   class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold text-amber-300 bg-amber-950/40 border border-amber-500/30 hover:bg-amber-900/30 transition">
+                    <svg class="w-4 h-4 mr-1.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    Barang Dijual ({{ $saleItemsCount ?? 0 }})
+                </a>
+
                 <a href="{{ route('catalog.availability') }}"
                    class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 hover:bg-emerald-900/30 transition">
                     <svg class="w-4 h-4 mr-1.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -97,6 +105,24 @@
             <p class="mt-3 text-sm sm:text-base text-slate-400 max-w-2xl mx-auto">
                 Alat pendakian gunung berkualitas, higienis, dan terawat dengan standar keamanan tinggi. Bebas double-booking berkat sistem verifikasi stok otomatis.
             </p>
+
+            <!-- Switcher Tab: Sewa vs Barang Dijual -->
+            <div class="mt-6 inline-flex p-1.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-lg">
+                <a href="{{ route('catalog.index') }}"
+                   class="inline-flex items-center px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-md shadow-emerald-950/40 transition">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Alat Sewa ({{ $categories->sum('items_count') }})
+                </a>
+                <a href="{{ route('shop.index') }}"
+                   class="inline-flex items-center px-5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-amber-300 hover:bg-slate-800 transition">
+                    <svg class="w-4 h-4 mr-2 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    Barang Dijual / Beli Putus ({{ $saleItemsCount ?? 0 }})
+                </a>
+            </div>
         </div>
 
         <!-- Sagara Outdoor Official Price List Banner & Syarat Ketentuan -->
@@ -253,6 +279,17 @@
                                 <h3 class="font-bold text-white text-base leading-snug group-hover:text-emerald-400 transition">
                                     {{ $item->name }}
                                 </h3>
+
+                                @if($item->size)
+                                    <div class="mt-1.5">
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                                            </svg>
+                                            Ukuran: {{ $item->size }}
+                                        </span>
+                                    </div>
+                                @endif
 
                                 <p class="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">
                                     {{ $item->description ?: 'Perlengkapan pendakian gunung berkualitas tinggi dan siap digunakan untuk ekspedisi luar ruangan.' }}

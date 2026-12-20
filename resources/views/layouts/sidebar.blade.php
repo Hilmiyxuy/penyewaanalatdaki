@@ -77,6 +77,14 @@
                         </svg>
                         Booking Sewa Baru
                     </a>
+
+                    <a href="{{ route('my.purchases.index') }}"
+                       class="flex items-center px-3 py-2 rounded-lg font-medium transition {{ request()->routeIs('my.purchases.*') ? 'bg-amber-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ request()->routeIs('my.purchases.*') ? 'text-white' : 'text-amber-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        Pembelian Barang
+                    </a>
                 </div>
             </div>
 
@@ -88,7 +96,15 @@
                         <svg class="w-5 h-5 mr-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
                         </svg>
-                        Katalog Peralatan
+                        Katalog Alat Sewa
+                    </a>
+
+                    <a href="{{ route('shop.index') }}"
+                       class="flex items-center px-3 py-2 rounded-lg font-medium transition {{ request()->routeIs('shop.index') ? 'bg-amber-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        Barang Dijual (Beli Putus)
                     </a>
 
                     <a href="{{ route('catalog.availability') }}"
@@ -120,7 +136,15 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                         </svg>
-                        Lihat Katalog Publik
+                        Katalog Alat Sewa
+                    </a>
+
+                    <a href="{{ route('shop.index') }}"
+                       class="flex items-center px-3 py-2 rounded-lg font-medium transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                        <svg class="w-5 h-5 mr-3 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        Katalog Barang Dijual
                     </a>
                 </div>
             </div>
@@ -167,6 +191,14 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
                         </svg>
                         Transaksi Penyewaan
+                    </a>
+
+                    <a href="{{ url('/sales') }}"
+                       class="flex items-center px-3 py-2 rounded-lg font-medium transition {{ request()->is('sales*') ? 'bg-amber-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ request()->is('sales*') ? 'text-white' : 'text-amber-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        Penjualan Barang
                     </a>
 
                     <a href="{{ url('/repairs') }}"

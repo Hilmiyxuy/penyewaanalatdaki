@@ -224,7 +224,7 @@
                                         class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-emerald-500">
                                     <option value="">-- Pilih Item Alat --</option>
                                     <template x-for="item in itemList" :key="item.id">
-                                        <option :value="item.id" x-text="item.name + ' (' + item.code + ') - ' + formatRupiah(item.daily_price) + '/hari'"></option>
+                                        <option :value="item.id" x-text="item.name + (item.size ? ' [Ukuran: ' + item.size + ']' : '') + ' (' + item.code + ') - ' + formatRupiah(item.daily_price) + '/hari'"></option>
                                     </template>
                                 </select>
                             </div>

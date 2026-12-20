@@ -85,7 +85,7 @@ class RentalController extends Controller
     public function create(): View
     {
         $customers = Customer::orderBy('name')->get();
-        $items = Item::with('category')->where('is_active', true)->orderBy('name')->get();
+        $items = Item::with('category')->rentable()->where('is_active', true)->orderBy('name')->get();
 
         return view('rentals.create', compact('customers', 'items'));
     }
