@@ -36,6 +36,7 @@
                 'daily_price' => (float) $it->daily_price,
                 'total_stock' => (int) $it->total_stock,
                 'category' => $it->category?->name ?? 'Outdoor',
+                'available_sizes' => $it->available_sizes,
             ];
         })->values();
     @endphp
@@ -52,14 +53,35 @@
             itemsDatabase: {{ Js::from($rawItems) }},
             selectedRows: [
                 @if($prefill['item_id'])
-                    { item_id: '{{ $prefill['item_id'] }}', quantity: {{ $prefill['quantity'] }} }
+                    { item_id: '{{ $prefill['item_id'] }}', selected_size: '', quantity: {{ $prefill['quantity'] }} }
                 @else
-                    { item_id: '', quantity: 1 }
+                    { item_id: '', selected_size: '', quantity: 1 }
                 @endif
             ],
 
+            init() {
+                this.selectedRows.forEach((row, index) => {
+                    if (row.item_id) {
+                        const sizes = this.getItemSizes(row.item_id);
+                        if (sizes.length === 1) {
+                            this.selectedRows[index].selected_size = sizes[0];
+                        }
+                    }
+                });
+            },
+
             addRow() {
-                this.selectedRows.push({ item_id: '', quantity: 1 });
+                this.selectedRows.push({ item_id: '', selected_size: '', quantity: 1 });
+            },
+
+            onItemChange(index) {
+                const sizes = this.getItemSizes(this.selectedRows[index].item_id);
+                this.selectedRows[index].selected_size = sizes.length === 1 ? sizes[0] : '';
+            },
+
+            getItemSizes(itemId) {
+                const found = this.itemsDatabase.find(i => i.id == itemId);
+                return found && Array.isArray(found.available_sizes) ? found.available_sizes : [];
             },
 
             removeRow(index) {
@@ -237,6 +259,7 @@
                             <div class="flex-1 w-full">
                                 <select :name="`items[${index}][item_id]`"
                                         x-model="row.item_id"
+                                        @change="onItemChange(index)"
                                         required
                                         class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:ring-emerald-500 focus:border-emerald-500">
                                     <option value="">-- Pilih Alat Pendakian --</option>
@@ -245,6 +268,19 @@
                                             [{{ $it->code }}] {{ $it->name }}{{ $it->size ? ' (Ukuran: '.$it->size.')' : '' }} &bull; Rp {{ number_format($it->daily_price, 0, ',', '.') }}/hari (Stok: {{ $it->total_stock }})
                                         </option>
                                     @endforeach
+                                </select>
+                            </div>
+
+                            <!-- Select Ukuran (tampil otomatis untuk Baju, Jaket, Celana, Sepatu) -->
+                            <div class="w-full sm:w-44" x-show="getItemSizes(row.item_id).length > 0" style="display: none;">
+                                <select :name="`items[${index}][selected_size]`"
+                                        x-model="row.selected_size"
+                                        :required="getItemSizes(row.item_id).length > 0"
+                                        class="w-full bg-slate-900 border border-indigo-500/60 rounded-xl px-3 py-2 text-sm text-white font-semibold focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">-- Pilih Ukuran --</option>
+                                    <template x-for="sz in getItemSizes(row.item_id)" :key="sz">
+                                        <option :value="sz" x-text="'Ukuran: ' + sz"></option>
+                                    </template>
                                 </select>
                             </div>
 

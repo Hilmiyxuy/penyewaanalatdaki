@@ -82,6 +82,7 @@ class SaleController extends Controller
             'buyer_phone' => ['nullable', 'string', 'max:30'],
             'items' => ['required', 'array', 'min:1'],
             'items.*.item_id' => ['required', 'exists:items,id'],
+            'items.*.selected_size' => ['nullable', 'string', 'max:50'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
             'payment_method' => ['required', 'in:tunai,transfer'],
             'notes' => ['nullable', 'string', 'max:1000'],

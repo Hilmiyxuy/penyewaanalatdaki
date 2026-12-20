@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Category;
 use App\Models\Customer;
 use App\Models\Item;
+use App\Models\Rental;
 use App\Models\Sale;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -151,5 +152,46 @@ class SalesAndItemSizeTest extends TestCase
             'type' => 'rent',
             'size' => 'L, XL, XXL',
         ]);
+    }
+
+    public function test_booking_and_purchase_save_and_display_selected_size(): void
+    {
+        $pants = Item::where('code', 'CLN-001')->firstOrFail();
+        $shoes = Item::where('code', 'SPT-001')->firstOrFail();
+
+        $this->assertSame(['M', 'L', 'XL'], $pants->available_sizes);
+        $this->assertSame(['39', '40', '41', '42', '43'], $shoes->available_sizes);
+
+        $customerUser = User::factory()->create(['role' => 'customer']);
+
+        $bookingRes = $this->actingAs($customerUser)->post('/my/bookings', [
+            'name' => 'Pendaki Ukuran',
+            'identity_number' => '3507111204955555',
+            'phone' => '081234565555',
+            'address' => 'Jl. Gunung No. 5',
+            'start_date' => now()->addDays(4)->format('Y-m-d'),
+            'end_date' => now()->addDays(6)->format('Y-m-d'),
+            'items' => [
+                ['item_id' => $pants->id, 'selected_size' => 'XL', 'quantity' => 1],
+            ],
+            'payment_method' => 'tunai',
+        ]);
+
+        $rental = Rental::latest('id')->first();
+        $bookingRes->assertRedirect(route('my.bookings.show', $rental));
+
+        $this->assertDatabaseHas('rental_items', [
+            'rental_id' => $rental->id,
+            'item_id' => $pants->id,
+            'selected_size' => 'XL',
+        ]);
+
+        $showRes = $this->actingAs($customerUser)->get(route('my.bookings.show', $rental));
+        $showRes->assertStatus(200);
+        $showRes->assertSee('Ukuran: XL');
+
+        $receiptRes = $this->actingAs($customerUser)->get(route('my.bookings.receipt', $rental));
+        $receiptRes->assertStatus(200);
+        $receiptRes->assertSee('Ukuran: XL');
     }
 }

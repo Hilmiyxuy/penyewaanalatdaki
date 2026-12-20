@@ -171,6 +171,11 @@
                                         <td class="py-3 px-4">
                                             <div class="font-bold text-white">{{ $item->item?->name ?? 'Alat' }}</div>
                                             <span class="font-mono text-[10px] text-slate-400">{{ $item->item?->code }}</span>
+                                            @if($item->selected_size)
+                                                <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                                                    Ukuran: {{ $item->selected_size }}
+                                                </span>
+                                            @endif
                                         </td>
                                         <td class="py-3 px-4 text-center font-bold text-white">
                                             {{ $item->quantity }} unit

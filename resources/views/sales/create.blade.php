@@ -30,12 +30,24 @@
                 'name' => $i->name,
                 'code' => $i->code,
                 'size' => $i->size,
+                'available_sizes' => $i->available_sizes,
                 'price' => (float) $i->daily_price,
                 'stock' => max(0, (int) $i->total_stock - (int) $i->damaged_stock),
             ])),
             rows: [
-                { item_id: @js($prefillItemId ?? ''), quantity: 1 }
+                { item_id: @js($prefillItemId ?? ''), selected_size: '', quantity: 1 }
             ],
+
+            init() {
+                this.rows.forEach((r, idx) => {
+                    if (r.item_id) {
+                        const sizes = this.getItemSizes(r.item_id);
+                        if (sizes.length === 1) {
+                            this.rows[idx].selected_size = sizes[0];
+                        }
+                    }
+                });
+            },
 
             onCustomerSelect() {
                 const found = this.customers.find(c => c.id == this.customerId);
@@ -46,7 +58,17 @@
             },
 
             addRow() {
-                this.rows.push({ item_id: '', quantity: 1 });
+                this.rows.push({ item_id: '', selected_size: '', quantity: 1 });
+            },
+
+            onItemChange(idx) {
+                const sizes = this.getItemSizes(this.rows[idx].item_id);
+                this.rows[idx].selected_size = sizes.length === 1 ? sizes[0] : '';
+            },
+
+            getItemSizes(itemId) {
+                const found = this.itemList.find(i => i.id == itemId);
+                return found && Array.isArray(found.available_sizes) ? found.available_sizes : [];
             },
 
             removeRow(idx) {
@@ -143,6 +165,7 @@
                             <div class="w-full sm:flex-1">
                                 <select :name="`items[${idx}][item_id]`"
                                         x-model="row.item_id"
+                                        @change="onItemChange(idx)"
                                         required
                                         class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white focus:border-amber-500">
                                     <option value="">-- Pilih Barang Dijual --</option>
@@ -152,6 +175,18 @@
                                             [{{ $it->code }}] {{ $it->name }}{{ $it->size ? ' (Ukuran: '.$it->size.')' : '' }} - Rp {{ number_format($it->daily_price, 0, ',', '.') }}/pcs (Stok: {{ $ready }})
                                         </option>
                                     @endforeach
+                                </select>
+                            </div>
+
+                            <div class="w-full sm:w-40" x-show="getItemSizes(row.item_id).length > 0" style="display: none;">
+                                <select :name="`items[${idx}][selected_size]`"
+                                        x-model="row.selected_size"
+                                        :required="getItemSizes(row.item_id).length > 0"
+                                        class="w-full px-3 py-2 bg-slate-900 border border-indigo-500/60 rounded-lg text-sm text-white font-semibold focus:border-indigo-500">
+                                    <option value="">-- Pilih Ukuran --</option>
+                                    <template x-for="sz in getItemSizes(row.item_id)" :key="sz">
+                                        <option :value="sz" x-text="'Ukuran: ' + sz"></option>
+                                    </template>
                                 </select>
                             </div>
 

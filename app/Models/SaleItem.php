@@ -13,6 +13,7 @@ class SaleItem extends Model
     protected $fillable = [
         'sale_id',
         'item_id',
+        'selected_size',
         'quantity',
         'unit_price',
         'subtotal',

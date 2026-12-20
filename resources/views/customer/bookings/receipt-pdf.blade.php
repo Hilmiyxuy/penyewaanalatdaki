@@ -210,7 +210,12 @@
                     <td class="text-center font-mono">{{ $idx + 1 }}</td>
                     <td>
                         <strong>{{ $item->item->name }}</strong><br>
-                        <span style="font-size: 9px; color: #64748b;">{{ $item->item->code }} ({{ $item->item->category->name ?? 'Outdoor' }})</span>
+                        <span style="font-size: 9px; color: #64748b;">
+                            {{ $item->item->code }} ({{ $item->item->category->name ?? 'Outdoor' }})
+                            @if($item->selected_size)
+                                &bull; Ukuran: {{ $item->selected_size }}
+                            @endif
+                        </span>
                     </td>
                     <td class="text-center font-mono">{{ $item->quantity }} unit</td>
                     <td class="text-right font-mono">Rp {{ number_format($item->daily_price, 0, ',', '.') }}</td>

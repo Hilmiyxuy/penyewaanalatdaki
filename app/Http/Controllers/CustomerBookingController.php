@@ -117,6 +117,7 @@ class CustomerBookingController extends Controller
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
             'items' => ['required', 'array', 'min:1'],
             'items.*.item_id' => ['required', 'exists:items,id'],
+            'items.*.selected_size' => ['nullable', 'string', 'max:50'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
             'payment_method' => ['required', 'in:tunai,transfer'],
             'notes' => ['nullable', 'string', 'max:1000'],

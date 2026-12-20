@@ -18,14 +18,29 @@
         </div>
     </x-slot>
 
+    @php
+        $itemsForJs = $items->map(function ($it) {
+            return [
+                'id' => $it->id,
+                'name' => $it->name,
+                'code' => $it->code,
+                'size' => $it->size,
+                'available_sizes' => $it->available_sizes,
+                'daily_price' => (float) $it->daily_price,
+                'total_stock' => (int) $it->total_stock,
+                'damaged_stock' => (int) $it->damaged_stock,
+            ];
+        })->values();
+    @endphp
+
     <div class="max-w-5xl mx-auto"
          x-data="{
              startDate: '{{ old('start_date', date('Y-m-d')) }}',
              endDate: '{{ old('end_date', date('Y-m-d', strtotime('+2 days'))) }}',
              items: [
-                 { item_id: '', quantity: 1, daily_price: 0, stock: 0 }
+                 { item_id: '', selected_size: '', quantity: 1, daily_price: 0, stock: 0 }
              ],
-             itemList: {{ Js::from($items) }},
+             itemList: {{ Js::from($itemsForJs) }},
              deposit: {{ old('deposit', 0) }},
              initialPayment: {{ old('initial_payment', 0) }},
              paymentMethod: '{{ old('payment_method', 'tunai') }}',
@@ -42,7 +57,7 @@
              },
 
              addItem() {
-                 this.items.push({ item_id: '', quantity: 1, daily_price: 0, stock: 0 });
+                 this.items.push({ item_id: '', selected_size: '', quantity: 1, daily_price: 0, stock: 0 });
              },
 
              removeItem(index) {
@@ -51,15 +66,23 @@
                  }
              },
 
+             getItemSizes(itemId) {
+                 const selected = this.itemList.find(i => i.id == itemId);
+                 return selected && Array.isArray(selected.available_sizes) ? selected.available_sizes : [];
+             },
+
              onItemChange(index) {
                  const id = this.items[index].item_id;
                  const selected = this.itemList.find(i => i.id == id);
                  if (selected) {
                      this.items[index].daily_price = parseFloat(selected.daily_price);
                      this.items[index].stock = selected.total_stock - selected.damaged_stock;
+                     const sizes = Array.isArray(selected.available_sizes) ? selected.available_sizes : [];
+                     this.items[index].selected_size = sizes.length === 1 ? sizes[0] : '';
                  } else {
                      this.items[index].daily_price = 0;
                      this.items[index].stock = 0;
+                     this.items[index].selected_size = '';
                  }
              },
 
@@ -225,6 +248,21 @@
                                     <option value="">-- Pilih Item Alat --</option>
                                     <template x-for="item in itemList" :key="item.id">
                                         <option :value="item.id" x-text="item.name + (item.size ? ' [Ukuran: ' + item.size + ']' : '') + ' (' + item.code + ') - ' + formatRupiah(item.daily_price) + '/hari'"></option>
+                                    </template>
+                                </select>
+                            </div>
+
+                            <div class="w-full md:w-40" x-show="getItemSizes(row.item_id).length > 0" style="display: none;">
+                                <label class="block text-[11px] uppercase font-semibold text-indigo-300 mb-1">
+                                    Pilih Ukuran *
+                                </label>
+                                <select :name="'items[' + index + '][selected_size]'"
+                                        x-model="row.selected_size"
+                                        :required="getItemSizes(row.item_id).length > 0"
+                                        class="w-full px-3 py-2 bg-slate-900 border border-indigo-500/60 rounded-lg text-sm text-white font-semibold focus:outline-none focus:border-indigo-500">
+                                    <option value="">-- Ukuran --</option>
+                                    <template x-for="sz in getItemSizes(row.item_id)" :key="sz">
+                                        <option :value="sz" x-text="sz"></option>
                                     </template>
                                 </select>
                             </div>

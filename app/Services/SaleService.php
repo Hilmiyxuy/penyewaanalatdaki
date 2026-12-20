@@ -54,12 +54,21 @@ class SaleService
             foreach ($itemsInput as $entry) {
                 $itemId = (int) ($entry['item_id'] ?? 0);
                 $qty = (int) ($entry['quantity'] ?? 0);
+                $selectedSize = ! empty($entry['selected_size']) ? trim((string) $entry['selected_size']) : '';
 
                 if ($itemId <= 0 || $qty <= 0) {
                     continue;
                 }
 
-                $aggregated[$itemId] = ($aggregated[$itemId] ?? 0) + $qty;
+                $key = $itemId.'|'.$selectedSize;
+                if (! isset($aggregated[$key])) {
+                    $aggregated[$key] = [
+                        'item_id' => $itemId,
+                        'selected_size' => $selectedSize !== '' ? $selectedSize : null,
+                        'quantity' => 0,
+                    ];
+                }
+                $aggregated[$key]['quantity'] += $qty;
             }
 
             if (empty($aggregated)) {
@@ -68,10 +77,13 @@ class SaleService
                 ]);
             }
 
-            $totalAmount = 0;
-            $preparedItems = [];
+            $totalStockNeeded = [];
+            foreach ($aggregated as $row) {
+                $totalStockNeeded[$row['item_id']] = ($totalStockNeeded[$row['item_id']] ?? 0) + $row['quantity'];
+            }
 
-            foreach ($aggregated as $itemId => $qty) {
+            $lockedItems = [];
+            foreach ($totalStockNeeded as $itemId => $totalQty) {
                 $item = Item::whereKey($itemId)->lockForUpdate()->firstOrFail();
 
                 if ($item->type !== 'sale') {
@@ -87,18 +99,28 @@ class SaleService
                 }
 
                 $available = max(0, (int) $item->total_stock - (int) $item->damaged_stock);
-                if ($available < $qty) {
+                if ($available < $totalQty) {
                     throw ValidationException::withMessages([
-                        'items' => "Stok '{$item->name}' tidak mencukupi (tersedia {$available} unit, diminta {$qty} unit).",
+                        'items' => "Stok '{$item->name}' tidak mencukupi (tersedia {$available} unit, diminta {$totalQty} unit).",
                     ]);
                 }
 
+                $lockedItems[$itemId] = $item;
+            }
+
+            $totalAmount = 0;
+            $preparedItems = [];
+
+            foreach ($aggregated as $entry) {
+                $item = $lockedItems[$entry['item_id']];
+                $qty = $entry['quantity'];
                 $unitPrice = (float) $item->daily_price;
                 $subtotal = $unitPrice * $qty;
                 $totalAmount += $subtotal;
 
                 $preparedItems[] = [
                     'item' => $item,
+                    'selected_size' => $entry['selected_size'],
                     'quantity' => $qty,
                     'unit_price' => $unitPrice,
                     'subtotal' => $subtotal,
@@ -127,6 +149,7 @@ class SaleService
                 SaleItem::create([
                     'sale_id' => $sale->id,
                     'item_id' => $item->id,
+                    'selected_size' => $row['selected_size'] ?? null,
                     'quantity' => $row['quantity'],
                     'unit_price' => $row['unit_price'],
                     'subtotal' => $row['subtotal'],

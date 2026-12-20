@@ -217,7 +217,12 @@
                                     <td class="px-4 py-3 text-center text-slate-500 font-mono text-xs">{{ $idx + 1 }}</td>
                                     <td class="px-4 py-3">
                                         <div class="font-semibold text-white">{{ $item->item->name }}</div>
-                                        <div class="text-xs text-slate-400 font-mono">{{ $item->item->code }} &bull; {{ $item->item->category->name ?? 'Outdoor' }}</div>
+                                        <div class="text-xs text-slate-400 font-mono">
+                                            {{ $item->item->code }} &bull; {{ $item->item->category->name ?? 'Outdoor' }}
+                                            @if($item->selected_size)
+                                                &bull; <span class="text-indigo-300 font-semibold">Ukuran: {{ $item->selected_size }}</span>
+                                            @endif
+                                        </div>
                                     </td>
                                     <td class="px-4 py-3 text-center font-mono font-medium">{{ $item->quantity }} unit</td>
                                     <td class="px-4 py-3 text-right font-mono">Rp {{ number_format($item->daily_price, 0, ',', '.') }}</td>

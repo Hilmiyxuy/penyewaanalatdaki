@@ -100,6 +100,7 @@ class RentalController extends Controller
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
             'items' => ['required', 'array'],
             'items.*.item_id' => ['required', 'exists:items,id'],
+            'items.*.selected_size' => ['nullable', 'string', 'max:50'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
         ]);
 
@@ -136,6 +137,7 @@ class RentalController extends Controller
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
             'items' => ['required', 'array', 'min:1'],
             'items.*.item_id' => ['required', 'exists:items,id'],
+            'items.*.selected_size' => ['nullable', 'string', 'max:50'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
             'deposit' => ['nullable', 'numeric', 'min:0'],
             'initial_payment' => ['nullable', 'numeric', 'min:0'],

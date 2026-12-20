@@ -109,6 +109,29 @@ class Item extends Model
     }
 
     /**
+     * Daftar opsi ukuran yang tersedia dari kolom size (contoh: "M, L, XL" atau "39 - 43").
+     *
+     * @return array<int, string>
+     */
+    public function getAvailableSizesAttribute(): array
+    {
+        $raw = trim((string) $this->size);
+        if ($raw === '') {
+            return [];
+        }
+
+        if (preg_match('/^(\d+)\s*-\s*(\d+)$/', $raw, $matches)) {
+            $start = (int) $matches[1];
+            $end = (int) $matches[2];
+            if ($end >= $start && ($end - $start) <= 20) {
+                return array_map('strval', range($start, $end));
+            }
+        }
+
+        return array_values(array_filter(array_map('trim', explode(',', $raw)), fn (string $s) => $s !== ''));
+    }
+
+    /**
      * URL Foto barang atau fallback.
      */
     public function getPhotoUrlAttribute(): string

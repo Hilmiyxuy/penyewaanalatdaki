@@ -13,6 +13,7 @@ class RentalItem extends Model
     protected $fillable = [
         'rental_id',
         'item_id',
+        'selected_size',
         'quantity',
         'daily_price',
         'subtotal',

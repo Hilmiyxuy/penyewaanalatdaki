@@ -85,6 +85,7 @@ class RentalService
             $itemCalculations[] = [
                 'item' => $item,
                 'item_id' => $item->id,
+                'selected_size' => ! empty($entry['selected_size']) ? trim((string) $entry['selected_size']) : null,
                 'quantity' => $qty,
                 'daily_price' => $dailyPrice,
                 'duration' => $duration,
@@ -164,6 +165,7 @@ class RentalService
                 RentalItem::create([
                     'rental_id' => $rental->id,
                     'item_id' => $itemRow['item_id'],
+                    'selected_size' => $itemRow['selected_size'] ?? null,
                     'quantity' => $itemRow['quantity'],
                     'daily_price' => $itemRow['daily_price'],
                     'subtotal' => $itemRow['subtotal'],

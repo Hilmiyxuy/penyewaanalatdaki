@@ -362,6 +362,11 @@
                                         <a href="{{ route('items.show', $ri->item_id) }}" class="font-semibold text-white hover:text-emerald-400 transition">
                                             {{ $ri->item->name ?? 'Item Alat' }}
                                         </a>
+                                        @if($ri->selected_size)
+                                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                                                Ukuran: {{ $ri->selected_size }}
+                                            </span>
+                                        @endif
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 text-xs text-slate-400">

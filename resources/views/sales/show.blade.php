@@ -100,8 +100,8 @@
                                     <span class="font-bold text-white">{{ $si->item?->name ?? 'Barang' }}</span>
                                     <span class="block text-[11px] text-slate-400 font-mono">
                                         {{ $si->item?->code }}
-                                        @if($si->item?->size)
-                                            &bull; Ukuran: {{ $si->item->size }}
+                                        @if($si->selected_size || $si->item?->size)
+                                            &bull; Ukuran: {{ $si->selected_size ?: $si->item->size }}
                                         @endif
                                     </span>
                                 </td>
