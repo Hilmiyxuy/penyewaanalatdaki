@@ -59,6 +59,15 @@
                     Kembali ke Katalog
                 </a>
 
+                @php $cartCount = \App\Support\Cart::count(); @endphp
+                <a href="{{ route('cart.index') }}"
+                   class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition shadow-lg shadow-indigo-900/30">
+                    <span>Keranjang</span>
+                    @if($cartCount > 0)
+                        <span class="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white text-indigo-700">{{ $cartCount }}</span>
+                    @endif
+                </a>
+
                 <!-- Theme Toggle -->
                 <x-theme-toggle variant="button" />
 
@@ -266,14 +275,23 @@
                                     </td>
                                     <td class="py-3.5 px-4 text-center whitespace-nowrap">
                                         @if($item->is_available)
-                                            <a href="{{ route('my.bookings.create', [
-                                                    'item_id' => $item->id,
-                                                    'start_date' => $startDate,
-                                                    'end_date' => $endDate
-                                                ]) }}"
-                                               class="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-md shadow-emerald-950/30">
-                                                Pesan Alat
-                                            </a>
+                                            <form method="POST" action="{{ route('cart.add') }}" class="inline-flex items-center gap-1.5">
+                                                @csrf
+                                                <input type="hidden" name="item_id" value="{{ $item->id }}">
+                                                <input type="hidden" name="quantity" value="1">
+                                                @if(count($item->available_sizes) > 0)
+                                                    <select name="selected_size"
+                                                            class="bg-slate-950 border border-indigo-500/50 rounded-lg px-2 py-1 text-[11px] text-white font-semibold">
+                                                        @foreach($item->available_sizes as $sz)
+                                                            <option value="{{ $sz }}">{{ $sz }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                @endif
+                                                <button type="submit"
+                                                        class="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-md shadow-emerald-950/30">
+                                                    + Keranjang
+                                                </button>
+                                            </form>
                                         @else
                                             <button disabled
                                                     class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-800 text-slate-500 text-xs font-semibold cursor-not-allowed">

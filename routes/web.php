@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AnalyticsReportController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerBookingController;
@@ -148,13 +149,24 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/my/purchases', [CustomerPurchaseController::class, 'store'])->name('my.purchases.store');
     Route::get('/my/purchases/{sale}', [CustomerPurchaseController::class, 'show'])->name('my.purchases.show');
     Route::post('/my/purchases/{sale}/cancel', [CustomerPurchaseController::class, 'cancel'])->name('my.purchases.cancel');
+
+    // Checkout Keranjang Gabungan
+    Route::post('/cart/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
+    Route::get('/cart/success', [CartController::class, 'success'])->name('cart.success');
 });
 
 // ==========================================
-// FASE 5: KATALOG PUBLIK & CEK KETERSEDIAAN ALAT
+// FASE 5: KATALOG PUBLIK, KERANJANG & CEK KETERSEDIAAN ALAT
 // ==========================================
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/shop', [CatalogController::class, 'shop'])->name('shop.index');
 Route::get('/catalog/availability', [CatalogController::class, 'availability'])->name('catalog.availability');
+
+// Keranjang Belanja & Sewa Publik
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
+Route::patch('/cart/update', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
+Route::post('/cart/clear', [CartController::class, 'clear'])->name('cart.clear');
 
 require __DIR__.'/auth.php';

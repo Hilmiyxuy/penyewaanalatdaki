@@ -62,6 +62,18 @@
                     Cek Ketersediaan per Tanggal
                 </a>
 
+                @php $cartCount = \App\Support\Cart::count(); @endphp
+                <a href="{{ route('cart.index') }}"
+                   class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition shadow-lg shadow-indigo-900/30">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span>Keranjang</span>
+                    @if($cartCount > 0)
+                        <span class="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white text-indigo-700">{{ $cartCount }}</span>
+                    @endif
+                </a>
+
                 <!-- Theme Toggle -->
                 <x-theme-toggle variant="button" />
 
@@ -93,6 +105,22 @@
 
     <!-- Main Content -->
     <main class="flex-1 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        @if(session('cart_success'))
+            <div class="mb-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span class="text-xs sm:text-sm font-semibold text-emerald-200">{{ session('cart_success') }}</span>
+                <a href="{{ route('cart.index') }}"
+                   class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition whitespace-nowrap">
+                    Lihat Keranjang &amp; Checkout &rarr;
+                </a>
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="mb-6 p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-xs sm:text-sm font-semibold text-rose-300">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <!-- Hero Section -->
         <div class="mb-10 text-center relative">
             <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4">
@@ -317,35 +345,54 @@
                                     </div>
                                 </div>
 
-                                <div class="grid grid-cols-2 gap-2">
-                                    <a href="{{ route('catalog.availability', [
-                                           'search' => $item->code,
-                                           'start_date' => now()->format('Y-m-d'),
-                                           'end_date' => now()->addDays(2)->format('Y-m-d'),
-                                       ]) }}"
-                                       class="px-3 py-2 rounded-xl text-center text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
-                                        Cek Jadwal
-                                    </a>
+                                @if($item->available_stock > 0)
+                                    <form method="POST" action="{{ route('cart.add') }}" class="space-y-2">
+                                        @csrf
+                                        <input type="hidden" name="item_id" value="{{ $item->id }}">
+                                        <input type="hidden" name="quantity" value="1">
 
-                                    @if($item->available_stock > 0)
-                                        @auth
-                                            <a href="{{ route('my.bookings.create', ['item_id' => $item->id]) }}"
-                                               class="px-3 py-2 rounded-xl text-center text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-950/40 transition">
-                                                Sewa Alat
+                                        @if(count($item->available_sizes) > 0)
+                                            <select name="selected_size"
+                                                    required
+                                                    class="w-full px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-950 border border-indigo-500/50 text-white focus:border-indigo-500">
+                                                @foreach($item->available_sizes as $sz)
+                                                    <option value="{{ $sz }}">Pilih Ukuran: {{ $sz }}</option>
+                                                @endforeach
+                                            </select>
+                                        @endif
+
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <a href="{{ route('catalog.availability', [
+                                                   'search' => $item->code,
+                                                   'start_date' => now()->format('Y-m-d'),
+                                                   'end_date' => now()->addDays(2)->format('Y-m-d'),
+                                               ]) }}"
+                                               class="px-3 py-2 rounded-xl text-center text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                                                Cek Jadwal
                                             </a>
-                                        @else
-                                            <a href="{{ route('login') }}"
-                                               class="px-3 py-2 rounded-xl text-center text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-950/40 transition">
-                                                Sewa Alat
-                                            </a>
-                                        @endauth
-                                    @else
+
+                                            <button type="submit"
+                                                    class="px-3 py-2 rounded-xl text-center text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-950/40 transition">
+                                                + Keranjang
+                                            </button>
+                                        </div>
+                                    </form>
+                                @else
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <a href="{{ route('catalog.availability', [
+                                               'search' => $item->code,
+                                               'start_date' => now()->format('Y-m-d'),
+                                               'end_date' => now()->addDays(2)->format('Y-m-d'),
+                                           ]) }}"
+                                           class="px-3 py-2 rounded-xl text-center text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                                            Cek Jadwal
+                                        </a>
                                         <button disabled
                                                 class="px-3 py-2 rounded-xl text-center text-xs font-bold text-slate-500 bg-slate-800/80 cursor-not-allowed border border-slate-700/50">
                                             Habis
                                         </button>
-                                    @endif
-                                </div>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     </div>

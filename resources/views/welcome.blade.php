@@ -51,6 +51,14 @@
                        class="text-xs font-semibold text-amber-300 hover:text-amber-200 px-3 py-2 rounded-lg hover:bg-slate-800 transition">
                         Barang Dijual
                     </a>
+                    @php $cartCount = \App\Support\Cart::count(); @endphp
+                    <a href="{{ route('cart.index') }}"
+                       class="inline-flex items-center text-xs font-bold text-indigo-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800 transition">
+                        Keranjang
+                        @if($cartCount > 0)
+                            <span class="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] bg-indigo-600 text-white">{{ $cartCount }}</span>
+                        @endif
+                    </a>
                     <a href="{{ route('catalog.availability') }}"
                        class="hidden sm:inline-block text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800 transition">
                         Cek Jadwal
