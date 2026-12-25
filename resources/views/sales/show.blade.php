@@ -127,6 +127,10 @@
                     </tfoot>
                 </table>
             </div>
+
+            @if($sale->status === 'menunggu_konfirmasi' && $sale->payment_method === 'transfer')
+                <x-qris-payment-box :amount="$sale->total_amount" :compact="true" title="QRIS Pembayaran Pesanan" />
+            @endif
         </div>
     </div>
 </x-app-layout>

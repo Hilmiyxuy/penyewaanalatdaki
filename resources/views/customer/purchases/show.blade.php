@@ -129,6 +129,10 @@
             @endif
 
             @if($sale->status === 'menunggu_konfirmasi')
+                @if($sale->payment_method === 'transfer')
+                    <x-qris-payment-box :amount="$sale->total_amount" title="Scan QRIS untuk Menyelesaikan Pembayaran" />
+                @endif
+
                 <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <strong class="block text-amber-300 mb-0.5">Menunggu Pembayaran / Pengambilan di Basecamp</strong>

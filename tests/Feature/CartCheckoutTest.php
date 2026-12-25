@@ -92,7 +92,7 @@ class CartCheckoutTest extends TestCase
         $this->assertEquals($initialBatteryStock - 2, $battery->fresh()->total_stock);
         $this->assertEquals(0, Cart::count());
 
-        // Halaman ringkasan gabungan dapat dibuka
+        // Halaman ringkasan gabungan dapat dibuka dan menampilkan QRIS resmi
         $successPage = $this->actingAs($customerUser)->get(route('cart.success', [
             'rental' => $rental->id,
             'sale' => $sale->id,
@@ -100,6 +100,17 @@ class CartCheckoutTest extends TestCase
         $successPage->assertStatus(200);
         $successPage->assertSee($rental->code);
         $successPage->assertSee($sale->code);
+        $successPage->assertSee('qris-sagara.jpg');
+        $successPage->assertSee('ID1026613041148');
+
+        // Detail booking & pembelian juga menampilkan QRIS resmi
+        $this->actingAs($customerUser)->get(route('my.bookings.show', $rental))
+            ->assertStatus(200)
+            ->assertSee('qris-sagara.jpg');
+
+        $this->actingAs($customerUser)->get(route('my.purchases.show', $sale))
+            ->assertStatus(200)
+            ->assertSee('qris-sagara.jpg');
     }
 
     public function test_cart_update_and_remove_work_properly(): void

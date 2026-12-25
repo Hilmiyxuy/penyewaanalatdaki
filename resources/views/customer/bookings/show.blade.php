@@ -284,11 +284,17 @@
                     </div>
 
                     <!-- Payment Method Pill -->
-                    <div class="pt-3 border-t border-slate-800">
-                        <span class="text-[11px] text-slate-400 block mb-1">Metode Pembayaran:</span>
-                        <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700 uppercase">
-                            {{ $rental->payment_method === 'transfer' ? 'QRIS' : 'TUNAI' }}
-                        </span>
+                    <div class="pt-3 border-t border-slate-800 space-y-3">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block mb-1">Metode Pembayaran:</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700 uppercase">
+                                {{ $rental->payment_method === 'transfer' ? 'QRIS' : 'TUNAI' }}
+                            </span>
+                        </div>
+
+                        @if($rental->payment_method === 'transfer' && $rental->remainingPayment() > 0 && $rental->status !== 'dibatalkan')
+                            <x-qris-payment-box :amount="$rental->remainingPayment()" :compact="true" title="Bayar Langsung via QRIS" />
+                        @endif
                     </div>
 
                     <!-- WhatsApp CTA -->

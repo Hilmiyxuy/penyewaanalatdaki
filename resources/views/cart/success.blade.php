@@ -138,5 +138,13 @@
                 </a>
             </div>
         @endif
+
+        @php
+            $usesQris = ($rental && $rental->payment_method === 'transfer') || ($sale && $sale->payment_method === 'transfer');
+            $combinedBill = ($rental ? (float) $rental->rental_total : 0) + ($sale ? (float) $sale->total_amount : 0);
+        @endphp
+        @if($usesQris && $combinedBill > 0)
+            <x-qris-payment-box :amount="$combinedBill" title="Scan QRIS Resmi untuk Pembayaran Langsung" />
+        @endif
     </div>
 </x-app-layout>

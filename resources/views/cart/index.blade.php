@@ -439,6 +439,11 @@
                                             </div>
                                         </label>
                                     </div>
+
+                                    <!-- Foto QRIS Resmi saat metode QRIS dipilih -->
+                                    <div x-show="paymentMethod === 'transfer'" x-transition class="mt-3">
+                                        <x-qris-payment-box :compact="true" title="Scan QRIS untuk Bayar Langsung" />
+                                    </div>
                                 </div>
 
                                 <div>

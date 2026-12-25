@@ -293,6 +293,10 @@
                 </div>
             </div>
 
+            @if($rental->payment_method === 'transfer' && $balance > 0 && $rental->status !== 'dibatalkan')
+                <x-qris-payment-box :amount="$balance" :compact="true" title="Scan QRIS Resmi Sagara Outdoor untuk Pembayaran" />
+            @endif
+
             <!-- Footer Bukti Booking & Tanda Tangan Ringkas -->
             <div class="pt-6 border-t border-slate-800 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>

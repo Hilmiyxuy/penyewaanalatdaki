@@ -359,11 +359,16 @@
                         </label>
                         <select id="payment_method"
                                 name="payment_method"
+                                x-model="paymentMethod"
                                 required
                                 class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
                             <option value="tunai" {{ old('payment_method') === 'tunai' ? 'selected' : '' }}>Tunai di Basecamp</option>
                             <option value="transfer" {{ old('payment_method') === 'transfer' ? 'selected' : '' }}>QRIS</option>
                         </select>
+                    </div>
+
+                    <div class="md:col-span-3" x-show="paymentMethod === 'transfer'" x-transition style="display: none;">
+                        <x-qris-payment-box :compact="true" title="Scan QRIS Sagara Outdoor" />
                     </div>
 
                     <div class="md:col-span-3">

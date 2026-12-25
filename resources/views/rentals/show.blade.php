@@ -484,7 +484,9 @@
 
     <!-- Modal Catat Pembayaran -->
     <x-modal name="add-payment-modal" focusable>
-        <form method="POST" action="{{ route('rentals.payment', $rental) }}" class="p-6 bg-slate-900 text-white rounded-2xl border border-slate-800">
+        <form method="POST" action="{{ route('rentals.payment', $rental) }}"
+              x-data="{ modalMethod: '{{ old('method', $rental->payment_method ?? 'tunai') }}' }"
+              class="p-6 bg-slate-900 text-white rounded-2xl border border-slate-800">
             @csrf
             <h3 class="text-base font-bold mb-4 pb-3 border-b border-slate-800 flex items-center gap-2">
                 <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -529,11 +531,16 @@
                     </label>
                     <select id="method"
                             name="method"
+                            x-model="modalMethod"
                             required
                             class="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500">
                         <option value="tunai">Tunai di Basecamp</option>
                         <option value="transfer">QRIS</option>
                     </select>
+                </div>
+
+                <div x-show="modalMethod === 'transfer'" x-transition style="display: none;">
+                    <x-qris-payment-box :compact="true" title="Scan QRIS Sagara Outdoor" />
                 </div>
             </div>
 

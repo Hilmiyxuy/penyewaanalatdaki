@@ -214,28 +214,34 @@
             </div>
 
             <!-- Pembayaran -->
-            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-center space-x-4">
-                    <label class="flex items-center space-x-2 text-sm text-slate-200 cursor-pointer">
-                        <input type="radio" name="payment_method" value="tunai" x-model="paymentMethod" class="text-amber-500">
-                        <span>Tunai</span>
-                    </label>
-                    <label class="flex items-center space-x-2 text-sm text-slate-200 cursor-pointer">
-                        <input type="radio" name="payment_method" value="transfer" x-model="paymentMethod" class="text-amber-500">
-                        <span>QRIS</span>
-                    </label>
-                </div>
-
-                <div class="flex items-center space-x-4">
-                    <div class="text-right">
-                        <span class="text-xs text-slate-400 block">Total Bayar (Lunas)</span>
-                        <span class="text-2xl font-extrabold font-mono text-amber-400" x-text="formatRupiah(totalAmount)"></span>
+            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center space-x-4">
+                        <label class="flex items-center space-x-2 text-sm text-slate-200 cursor-pointer">
+                            <input type="radio" name="payment_method" value="tunai" x-model="paymentMethod" class="text-amber-500">
+                            <span>Tunai</span>
+                        </label>
+                        <label class="flex items-center space-x-2 text-sm text-slate-200 cursor-pointer">
+                            <input type="radio" name="payment_method" value="transfer" x-model="paymentMethod" class="text-amber-500">
+                            <span>QRIS</span>
+                        </label>
                     </div>
 
-                    <button type="submit"
-                            class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold shadow-lg shadow-amber-900/30 transition">
-                        Simpan &amp; Selesaikan Penjualan
-                    </button>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 block">Total Bayar (Lunas)</span>
+                            <span class="text-2xl font-extrabold font-mono text-amber-400" x-text="formatRupiah(totalAmount)"></span>
+                        </div>
+
+                        <button type="submit"
+                                class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold shadow-lg shadow-amber-900/30 transition">
+                            Simpan &amp; Selesaikan Penjualan
+                        </button>
+                    </div>
+                </div>
+
+                <div x-show="paymentMethod === 'transfer'" x-transition style="display: none;">
+                    <x-qris-payment-box :compact="true" title="Scan QRIS untuk Pembayaran Pembeli" />
                 </div>
             </div>
         </form>

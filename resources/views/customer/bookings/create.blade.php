@@ -475,6 +475,11 @@
                                     Pembayaran tunai dapat dibayarkan langsung secara tunai/cash kepada petugas kasir saat Anda mengambil peralatan di basecamp.
                                 </span>
                             </div>
+
+                            <!-- Foto QRIS Resmi saat metode QRIS dipilih -->
+                            <div x-show="paymentMethod === 'transfer'" x-transition class="mt-3">
+                                <x-qris-payment-box :compact="true" title="Scan QRIS Resmi Sagara Outdoor" />
+                            </div>
                         </div>
 
                         <div>
